@@ -44,7 +44,7 @@ const site = {
         "python",
         "fastapi",
         "ai-agents",
-        "claude",
+        "llm",
         "automation",
         "react-three-fiber"
       ],
@@ -1072,12 +1072,12 @@ const site = {
         "The AI receptionist is held to verified clinic guidelines \u2014 it never invents pricing and refuses medical diagnoses",
         "Lead scores from 0 to 100 with the reason for every point (treatment value, booking, urgency), not an opaque number",
         "Multi-tenant by construction: each practice's leads, calendar and knowledge base are isolated, checked by an in-app test runner",
-        "The AI runs on the clinic's own server (localbrain, no third-party AI or API keys); Claude can optionally answer open questions, while emergencies, booking and prices stay with the built-in engine. Express, React, Postgres via Drizzle; strict CSP on the dashboard"
+        "The AI runs on the clinic's own server (localbrain, no third-party AI or API keys); a cloud LLM can optionally answer open questions, while emergencies, booking and prices stay with the built-in engine. Express, React, Postgres via Drizzle; strict CSP on the dashboard"
       ],
       "topics": [
         "typescript",
         "llm",
-        "claude",
+        "chatbot",
         "automation",
         "react",
         "saas"
@@ -1174,7 +1174,7 @@ const site = {
       "highlights": [
         "Prices every AI run before it starts, stops paid work at the monthly budget, and caps spend per day while the studio is open to visitors",
         "Timeline editor with templates, captions, motion graphics and 3D device mockups, rendered by a Remotion worker",
-        "Text tasks run on Claude or on a free Gemini key; video, image and voice go through fal, Replicate and ElevenLabs, with each workspace's keys checked and stored encrypted",
+        "Text tasks run on the workspace's own LLM key, or a free Gemini key; video, image and voice go through fal, Replicate and ElevenLabs, with each workspace's keys checked and stored encrypted",
         "Next.js and TypeScript in a pnpm monorepo: Vercel for the app, Railway for the render worker, Supabase for data and storage"
       ],
       "topics": [
