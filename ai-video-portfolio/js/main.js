@@ -28,8 +28,13 @@
   // ── Custom cursor (mouse devices only) ──
   const cursor = document.getElementById('customCursor');
   if (cursor && canHover && !reduceMotion) {
-    let cx = 0, cy = 0, tx = 0, ty = 0;
-    document.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+    let cx = 0, cy = 0, tx = 0, ty = 0, seen = false;
+    document.addEventListener('mousemove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      if (!seen) { seen = true; cx = tx; cy = ty; }
+      cursor.classList.add('is-on');
+    });
+    document.documentElement.addEventListener('mouseleave', () => cursor.classList.remove('is-on'));
     document.addEventListener('mouseover', (e) => {
       cursor.classList.toggle('custom-cursor--hover', !!e.target.closest('a, button, .gallery__item, .service'));
     });

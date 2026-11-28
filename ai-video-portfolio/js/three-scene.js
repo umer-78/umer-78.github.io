@@ -165,9 +165,26 @@ else if ('outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncod
     startAnim();
   });
 
+  // === Layout: keep the shape beside the headline, not behind it ===
+  let focusX = 0, focusScale = 1;
+  function layoutFocus() {
+    const wide = window.innerWidth >= 1024;
+    // Half the visible width at the shape's depth, so the shape sits at the same place on any wide screen.
+    const halfW = Math.tan((camera.fov * Math.PI) / 360) * 12 * camera.aspect;
+    const roomy = window.innerWidth >= 1400;
+    focusX = wide ? halfW * (roomy ? 0.74 : 0.8) : 0;
+    focusScale = wide ? (roomy ? 0.88 : 0.66) : 1;
+  }
+  layoutFocus();
+
   // === Render frame ===
   let mouseX = 0, mouseY = 0;
   function renderFrame(t) {
+    torusKnot.position.x = focusX;
+    wireMesh.position.x = focusX;
+    icoGroup.position.x = focusX;
+    icoGroup.scale.setScalar(focusScale);
+    rings.forEach((ring) => { ring.position.x = focusX; ring.scale.setScalar(focusScale); });
     mouseX += (mouse.x - mouseX) * 0.05;
     mouseY += (mouse.y - mouseY) * 0.05;
 
@@ -175,11 +192,11 @@ else if ('outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncod
     const morph = 1 + Math.sin(scrollProgress * Math.PI) * 0.4;
     torusKnot.rotation.x = t * 0.15 + mouseY * 0.3;
     torusKnot.rotation.y = t * 0.2 + mouseX * 0.3;
-    torusKnot.scale.setScalar((1 + Math.sin(t * 0.5) * 0.05) * morph);
+    torusKnot.scale.setScalar((1 + Math.sin(t * 0.5) * 0.05) * morph * focusScale);
 
     wireMesh.rotation.x = -t * 0.1 + mouseY * 0.2;
     wireMesh.rotation.y = -t * 0.15 + mouseX * 0.2;
-    wireMesh.scale.setScalar(1.15 * morph);
+    wireMesh.scale.setScalar(1.15 * morph * focusScale);
 
     // Orbiters
     orbiters.forEach((o) => {
@@ -221,6 +238,8 @@ else if ('outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncod
     const w = window.innerWidth, h = window.innerHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    layoutFocus();
+    if (reduceMotion) renderFrame(0);
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   });
