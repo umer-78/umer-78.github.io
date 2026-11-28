@@ -94,3 +94,7 @@
 
 /* Keep the 3D scene as a full show on the home page, and quieter behind reading pages */
 body:not(.page-home) #three-canvas { opacity: 0.3; }
+@media (max-width: 1023px) { .page-home #three-canvas { opacity: 0.4; } }
+/* The cursor ring waits for the pointer, so it never sits in the corner. */
+.custom-cursor { opacity: 0; }
+.custom-cursor.is-on { opacity: 1; }

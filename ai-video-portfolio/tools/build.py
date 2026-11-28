@@ -5,6 +5,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import CATS, GITHUB, PORTFOLIO, SITE_TITLE, SITE_URL, UPWORK, all_projects, slugify
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "build"
+
+
+def image_size(rel):
+    """Width and height of a JPEG poster, read from its header."""
+    with open(os.path.join(OUT, rel), "rb") as f:
+        data = f.read()
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    raise ValueError(f"no size found in {rel}")
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAN = json.load(open(os.path.join(HERE, "manifest.json")))
 PROJECTS = all_projects()
@@ -186,7 +202,7 @@ for p in SHOTS:
     href = f"{p['slug']}/index.html"
     cards.append(f"""      <div class="gallery__item" data-category="{slugify(p['cat'])}" data-video="../{p['video']}" data-href="{href}" data-title="{E(p['title'])}" data-cat="{E(p['cat'])}" data-orient="landscape" data-preview="../{p['video']}">
         <div class="gallery__item-inner"><div class="gallery__video-wrap">
-          <img class="gallery__poster" src="../{p['poster']}" alt="" loading="lazy" decoding="async" />
+          <img class="gallery__poster" src="../{p['poster']}" width="{image_size(p['poster'])[0]}" height="{image_size(p['poster'])[1]}" alt="" loading="lazy" decoding="async" />
           <div class="gallery__overlay"><div class="gallery__meta"><span class="gallery__category">{E(p['cat'])}</span><h3 class="gallery__title"><a class="gallery__link" href="{href}">{E(p['title'])}</a></h3></div>
             <button class="gallery__play" type="button" aria-label="Play {E(p['title'])}">{PLAY}</button></div>
           <div class="gallery__duration">{dur(p['slug'])}</div>
