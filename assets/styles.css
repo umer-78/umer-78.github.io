@@ -92,12 +92,14 @@ button { font: inherit; color: inherit; }
 
 /* ---------------------------------------------------------------- the 3D layer */
 
+/* the scene belongs to the hero and scrolls away with it; only a project's environment pins it to the screen */
 #world {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100vh;
-  height: 100lvh;
+  height: 100svh;
   z-index: 0;
   display: block;
   opacity: 0;
@@ -105,6 +107,7 @@ button { font: inherit; color: inherit; }
   touch-action: pan-y;
 }
 html.webgl #world { opacity: 1; }
+html.env-open #world { position: fixed; inset: 0; height: 100%; }
 #world.is-fading { opacity: 0; transition-duration: 0.45s; }
 
 .grain {
@@ -468,11 +471,7 @@ main > section {
   background: var(--bg);
 }
 
-.manifesto {
-  /* the fade from the 3D scene finishes above the text, so the statement never sits on top of it */
-  background: linear-gradient(to bottom, rgba(7, 7, 8, 0), var(--bg) clamp(5rem, 12vw, 10rem)) !important;
-  padding-top: clamp(7rem, 16vw, 13rem) !important;
-}
+
 .statement {
   margin: 26px 0 0;
   max-width: 30ch;
