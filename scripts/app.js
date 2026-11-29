@@ -55,7 +55,8 @@ function escapeRegex(value) {
 
 /** Each row's element id, which is also the link to it: index.html#project-<name>. */
 const cardId = (name) => `project-${name}`;
-const repoUrl = (project) => `https://github.com/${site.owner}/${project.name}`;
+/** The code link: the repository, or a branch of it when the card shows a build that lives on one. */
+const repoUrl = (project) => project.repo || `https://github.com/${site.owner}/${project.name}`;
 /** A real link to a project's environment, so it opens in a new tab or can be shared. */
 const envHref = (name) => `?p=${encodeURIComponent(name)}`;
 

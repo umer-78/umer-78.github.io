@@ -38,7 +38,7 @@ const site = {
         "No send path exists: an email file is made only after a recorded approval, and a test proves it",
         "Rejection reasons reach the next run: “too long, ask for a 15-minute call” comes back as a shorter draft that asks for one",
         "Ad reporting runs on numbers priced from published 2026 Google and Meta benchmarks, and catches a planted spike where one client's cost per conversion more than triples",
-        "165 tests across both builds, with 3D front ends in React Three Fiber"
+        "170 tests across both builds, with 3D front ends in React Three Fiber"
       ],
       "topics": [
         "python",
@@ -48,7 +48,9 @@ const site = {
         "automation",
         "react-three-fiber"
       ],
-      "preview": "assets/previews/ai-automation-demos.webp"
+      "preview": "assets/previews/ai-automation-demos.webp",
+      "demo": "https://automation-hub-3d.onrender.com",
+      "repo": "https://github.com/umer-78/ai-automation-demos/tree/3d-build"
     },
     {
       "name": "regex-engine",
