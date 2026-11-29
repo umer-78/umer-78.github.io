@@ -288,10 +288,7 @@ function boot() {
     gallery.flyTo(project.name, () => emit('portfolio:enter', { name: project.name }), motion.matches);
     needsRender = true;
   });
-  addEventListener('scroll', () => {
-    gallery.scroll(scrollY / Math.max(1, innerHeight));
-    if (galleryVisible) needsRender = true; // further down the page the canvas is covered: no frames while scrolling there
-  }, { passive: true });
+  // the camera holds still while the page scrolls: the scene scrolls away with the hero like the rest of the page
 
   const hero = document.querySelector('.hero');
   if (hero && 'IntersectionObserver' in window) {
