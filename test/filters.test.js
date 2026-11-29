@@ -26,7 +26,7 @@ test('every category used is one the page offers as a chip', () => {
 });
 
 // Apps that need a server (a database, a render worker) run on a host of their own.
-const APP_HOSTS = { 'adforge-studio': 'adforge-studio-sage.vercel.app' };
+const APP_HOSTS = { 'adforge-studio': 'adforge-studio-sage.vercel.app', 'ai-automation-demos': 'automation-hub-3d.onrender.com' };
 
 test('demo links are https: Pages demos live at /<name>, server apps on their named host', () => {
   for (const project of site.projects.filter((p) => p.demo)) {
@@ -38,6 +38,15 @@ test('demo links are https: Pages demos live at /<name>, server apps on their na
     }
     assert.equal(url.hostname, `${site.owner}.github.io`);
     assert.ok(url.pathname.startsWith(`/${project.name}`), `${project.name} demo path`);
+  }
+});
+
+test('a code link override stays on the owner\'s repository of the same name', () => {
+  for (const project of site.projects.filter((p) => p.repo)) {
+    const url = new URL(project.repo);
+    assert.equal(url.protocol, 'https:');
+    assert.equal(url.hostname, 'github.com');
+    assert.ok(url.pathname === `/${site.owner}/${project.name}` || url.pathname.startsWith(`/${site.owner}/${project.name}/tree/`), `${project.name} repo path`);
   }
 });
 
