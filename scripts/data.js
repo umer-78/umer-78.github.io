@@ -23,7 +23,7 @@ const site = {
     "stocksense",
     "umer-78-llm-gateway",
     "leadflow",
-    "customer-segmentation-clustering",
+    "regex-engine",
     "warmstart"
   ],
   "projects": [
@@ -496,6 +496,7 @@ const site = {
       "summary": "Team project management: kanban with drag and drop, sprints, burndown charts, a workload view and role-based permissions.",
       "highlights": ["Sprint planning with a burndown chart drawn from the actual task history", "Workload view per assignee so nobody silently drowns", "Role-based permissions; state lives in one place and everything renders from it", "21 tests on sprints, burndown and permissions"],
       "topics": [
+        "python",
         "javascript",
         "kanban",
         "project-management",
@@ -600,7 +601,7 @@ const site = {
       "category": "Games & interactive",
       "language": "C#",
       "summary": "A 3D maze game: five temple levels of seeded mazes, sentries whose line of sight is drawn on the floor and cut off by walls, telegraphed spike traps, and coins that open the exit. Built in Unity with C#, and ported to three.js so it plays in any browser.",
-      "highlights": ["Sentries turn red when they see you, charge for 0.75 s, then fire a slow orb; every hit is named on screen with an arrow to where it came from", "A third-person camera that always stays above the wall tops, so it never ends up inside a wall; the explorer shows through walls as a silhouette", "Built in Unity with C#, then ported to three.js so it plays in the browser: keyboard, touch or gamepad, and about 220 KB to download", "18 tests: 7 for the maze, layout, collision and line of sight, and 11 that play the real game in headless Chromium"],
+      "highlights": ["It began as a Unity prototype on the Input System: camera-relative movement, smoothed turning, gravity and jumping on a CharacterController", "Sentries turn red when they see you, charge for 0.75 s, then fire a slow orb; every hit is named on screen with an arrow to where it came from", "A third-person camera that always stays above the wall tops, so it never ends up inside a wall; the explorer shows through walls as a silhouette", "Built in Unity with C#, then ported to three.js so it plays in the browser: keyboard, touch or gamepad, and about 220 KB to download", "18 tests: 7 for the maze, layout, collision and line of sight, and 11 that play the real game in headless Chromium"],
       "topics": [
         "threejs",
         "javascript",
@@ -1043,7 +1044,7 @@ const site = {
     },
     {
       "name": "stocksense",
-      "title": "StockSense",
+      "title": "Forelark (StockSense)",
       "category": "Data & analytics",
       "language": "TypeScript",
       "summary": "Inventory forecasting for Shopify (shipped as Forelark), built as a replacement for Stocky after it shut down in August 2026. It reads a store's real sales history, projects days-to-stockout per variant, and suggests reorder quantities \u2014 with the arithmetic shown behind every number.",
@@ -1145,26 +1146,6 @@ const site = {
         "csharp",
         "game-development",
         "3d"
-      ]
-    },
-    {
-      "name": "treasure-hunt",
-      "private": true,
-      "title": "Treasure Hunt Prototype",
-      "category": "Games & interactive",
-      "language": "C#",
-      "summary": "The first Unity prototype of the treasure hunt: a third-person explorer that moves relative to the camera, built on Unity's Input System.",
-      "highlights": [
-        "Camera-relative movement with smoothed turning, gravity and jumping on a CharacterController",
-        "WASD to move, space to jump and the mouse to look, all bound through Input System action maps",
-        "Built with Unity 2022.3; the third-party hero models are not included and need re-importing from the Asset Store",
-        "The finished game it led to is Treasure Hunt (GD_PROJECT), playable in the browser"
-      ],
-      "topics": [
-        "unity",
-        "csharp",
-        "game-development",
-        "input-system"
       ]
     },
     {

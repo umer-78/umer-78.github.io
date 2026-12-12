@@ -7,6 +7,8 @@
  */
 export const PAGE_BACKGROUND = '#070708';
 export const GOLD = '#d6b46c';
+export const FAINT = '#8c8478'; // the smallest print on the page (--faint in assets/styles.css)
+export const RAISED_BACKGROUND = '#0d0c0c';
 
 export const CATEGORY_STYLE = {
   'Security & networking': { short: 'Security', gem: 'Ruby', color: '#e0566f' },

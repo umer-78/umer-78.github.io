@@ -29,7 +29,7 @@
   --ivory: #f2ece1;
   --text: #e6dfd2;
   --muted: #a39b8d;
-  --faint: #6f685e;
+  --faint: #8c8478; /* 5.45:1 on --bg, 5.29:1 on --bg-raise (WCAG AA) */
   --gold: #d6b46c;
   --gold-hi: #f1dcaa;
   --gold-lo: #9c7a3c;
@@ -994,8 +994,12 @@ html:not(.webgl) .env-hint { display: none; }
 }
 
 @media (max-width: 720px) {
-  .nav-links { display: none; }
+  /* the section links stay on small screens, set compact */
   .brand-name { display: none; }
+  .nav { gap: 8px; padding-inline: 12px; }
+  .nav-links { display: flex; gap: 10px; }
+  .nav-links a { font-size: 0.6rem; letter-spacing: 0.12em; padding: 6px 2px; }
+  .nav-cta { padding: 9px 12px; font-size: 0.62rem; letter-spacing: 0.14em; white-space: nowrap; }
   /* the crown takes the top of the screen; the name starts below it */
   .hero { gap: 22px; padding-top: max(150px, 44svh); }
   .hero::before { background: linear-gradient(to top, rgba(7, 7, 8, 0.96) 35%, rgba(7, 7, 8, 0.55) 62%, transparent 82%); }

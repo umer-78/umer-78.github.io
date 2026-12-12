@@ -3193,6 +3193,12 @@ a.contact__info-value:hover {
   opacity: 1;
 }
 
+/* every other feature on the Work page shows its poster on the right */
+@media (min-width: 901px) {
+  .work-feature--flip { grid-template-columns: 1fr 1.1fr; }
+  .work-feature--flip .work-feature__poster { order: 2; }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .team-grid { grid-template-columns: 1fr; max-width: 400px; }

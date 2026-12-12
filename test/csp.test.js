@@ -24,3 +24,14 @@ test('no script writes an inline event handler', () => {
     assert.doesNotMatch(src, /\son(error|load|click)="/, f);
   }
 });
+
+for (const page of ['index.html', 'work/index.html', 'about/index.html', 'services/index.html', 'contact/index.html']) {
+  test(`ai-video-portfolio/${page} sets a Content-Security-Policy and runs no inline script`, () => {
+    const html = readFileSync(new URL(`../ai-video-portfolio/${page}`, import.meta.url), 'utf8');
+    const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1] ?? '';
+    for (const d of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "script-src 'self'", "script-src-attr 'none'"]) assert.ok(csp.includes(d), `${page}: ${d}`);
+    assert.doesNotMatch(csp, /unsafe-eval|script-src[^;]*unsafe-inline/);
+    assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>\s*\S/, `${page}: no inline script`);
+    assert.doesNotMatch(html, /\son[a-z]+="/, `${page}: no inline event handlers`);
+  });
+}

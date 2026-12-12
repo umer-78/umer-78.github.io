@@ -111,7 +111,7 @@ function renderHeader() {
 
   const counts = categoryCounts(projects, site.categories);
   $('gallery-key').innerHTML = counts
-    .map(({ name, count }) => `<button type="button" data-category="${escapeHtml(name)}" style="${gemVars(name)}" title="${escapeHtml(name)}"><i class="gem-dot" aria-hidden="true"></i>${escapeHtml(CATEGORY_STYLE[name]?.short || name)} <span class="n">${count}</span></button>`)
+    .map(({ name, count }) => `<button type="button" data-category="${escapeHtml(name)}" aria-pressed="${state.category === name}" style="${gemVars(name)}" title="${escapeHtml(name)}"><i class="gem-dot" aria-hidden="true"></i>${escapeHtml(CATEGORY_STYLE[name]?.short || name)} <span class="n">${count}</span></button>`)
     .join('');
 }
 
@@ -207,6 +207,9 @@ function render() {
   for (const chip of chipsBox.querySelectorAll('.chip')) {
     chip.setAttribute('aria-pressed', String(chip.dataset.category === state.category));
   }
+  for (const b of $('gallery-key').querySelectorAll('button[data-category]')) {
+    b.setAttribute('aria-pressed', String(b.dataset.category === state.category));
+  }
   writeUrl();
   // the gallery dims the monoliths of projects the filters hide
   document.dispatchEvent(new CustomEvent('portfolio:shown', { detail: { names: shown.length === total ? null : shown.map((p) => p.name) } }));
@@ -296,7 +299,7 @@ function envHtml(project, index) {
     .join('');
   const tags = (project.topics || []).map((tag) => `<li>${escapeHtml(tag)}</li>`).join('');
   const target = project.demo || (project.private ? '' : repoUrl(project));
-  const img = project.preview ? `<img src="${escapeHtml(project.preview)}" alt="" loading="lazy" decoding="async" width="1280" height="520">` : '';
+  const img = project.preview ? `<img src="${escapeHtml(project.preview)}" alt="Preview of ${escapeHtml(project.title)}" loading="lazy" decoding="async" width="1280" height="520">` : '';
   // the picture links to the demo, or the code; a private project without a demo has neither to offer
   const shot = !img ? '' : target
     ? `<a class="env-shot" href="${escapeHtml(target)}" tabindex="-1" aria-hidden="true">${img}</a>`
@@ -480,7 +483,12 @@ if (peek && matchMedia('(hover: hover) and (pointer: fine)').matches) {
       peek.classList.remove('on');
       return;
     }
-    if (img.getAttribute('src') !== project.preview) img.src = project.preview;
+    if (img.getAttribute('src') !== project.preview) {
+      // hide the last picture until the next one has decoded, so it never flashes the wrong project
+      img.style.opacity = '0';
+      img.src = project.preview;
+      img.decode?.().then(() => { img.style.opacity = '1'; }).catch(() => { img.style.opacity = '1'; });
+    }
     peek.style.setProperty('--gem', CATEGORY_STYLE[project.category]?.color || '');
     // beside the pointer, flipping to its left near the right edge, never off screen
     const pw = peek.offsetWidth || 320;
