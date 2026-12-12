@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import site from '../scripts/data.js';
-import { CATEGORY_STYLE, PAGE_BACKGROUND, GOLD, gemVars } from '../scripts/palette.js';
+import { readFileSync } from 'node:fs';
+import { CATEGORY_STYLE, PAGE_BACKGROUND, RAISED_BACKGROUND, GOLD, FAINT, gemVars } from '../scripts/palette.js';
 
 /** WCAG relative luminance of a #rrggbb colour. */
 function luminance(hex) {
@@ -38,6 +39,13 @@ test('gem colours and the gold accent are readable as small text on the page bac
     assert.ok(ratio >= 4.5, `${category} ${ratio.toFixed(2)}`);
   }
   assert.ok(contrast(GOLD, PAGE_BACKGROUND) >= 4.5);
+});
+
+test('the faint small print passes WCAG AA on both backgrounds, and the stylesheet uses it', () => {
+  assert.ok(contrast(FAINT, PAGE_BACKGROUND) >= 4.5, `faint on page ${contrast(FAINT, PAGE_BACKGROUND).toFixed(2)}`);
+  assert.ok(contrast(FAINT, RAISED_BACKGROUND) >= 4.5, `faint on raised ${contrast(FAINT, RAISED_BACKGROUND).toFixed(2)}`);
+  const css = readFileSync(new URL('../assets/styles.css', import.meta.url), 'utf8');
+  assert.match(css, new RegExp(`--faint: ${FAINT};`, 'i'));
 });
 
 test('gemVars gives the gem colour, and nothing for an unknown category', () => {

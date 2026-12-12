@@ -96,7 +96,6 @@ export const PROJECT_ENVIRONMENT = {
   'lexical-analyzer-flex': 'oracle',
   'compiler-parser': 'grove',
   'arcanum-of-warrior': 'arcade',
-  'treasure-hunt': 'terrain',
 };
 
 /** The world a new project gets until it is given one of its own. */
