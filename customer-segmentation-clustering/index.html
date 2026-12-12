@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-scene="clusters">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Segmentation · Umer Hashmi</title>
+  <meta name="description" content="Unsupervised customer segmentation with Ward hierarchical clustering — the dendrogram cut, the clusters and the silhouette / Davies-Bouldin / Calinski-Harabasz scores all computed live in your browser.">
+  <meta name="theme-color" content="#0d9488">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Umer Hashmi · projects">
+  <meta property="og:title" content="Customer Segmentation · Umer Hashmi">
+  <meta property="og:description" content="Ward hierarchical clustering on customers, with the cluster-quality scores recomputed live as you change the number of segments — in the browser, no server.">
+  <meta property="og:url" content="https://umer-78.github.io/customer-segmentation-clustering/">
+  <meta property="og:image" content="https://umer-78.github.io/customer-segmentation-clustering/og.jpg">
+  <meta property="og:image:alt" content="Customer segmentation: clusters and quality scores, live">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="fx.css">
+  <style>:root { --accent: #0d9488; --fx-2: #6366f1; --fx-3: #f59e0b; --on-accent: #fff; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #2dd4bf; --on-accent: #05211d; } }
+    .legend-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+    .axis-controls { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+    .axis-controls label { font-size:14px; color:var(--muted); display:flex; gap:7px; align-items:center; }
+    .axis-controls select { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="fx-nav" aria-label="On this page"><a class="fx-home" href="https://umer-78.github.io/">← All projects</a><a class="fx-gh" href="https://github.com/umer-78/customer-segmentation-clustering">GitHub</a></nav>
+    <header class="fx-hero">
+      <span class="fx-eyebrow">Unsupervised ML · Python</span>
+      <h1>Customer Segmentation</h1>
+      <p class="lede">Group customers into segments from how they behave — age, income, spending score and purchase frequency — with no labels. Ward hierarchical clustering builds a tree of merges; cutting it at <i>k</i> gives the segments. Everything below — the clustering and the silhouette, Davies-Bouldin and Calinski-Harabasz quality scores — is the same scikit-learn / SciPy computation as the notebook, re-run live in your browser as you change the number of segments.</p>
+      <div class="links"><a class="btn primary" href="#explore">Explore the segments</a><a class="btn" href="https://github.com/umer-78/customer-segmentation-clustering">Code &amp; notebook</a></div>
+      <div class="fx-tags" aria-hidden="true"><div><span>python</span><span>clustering</span><span>scikit-learn</span><span>scipy</span><span>unsupervised</span><span>segmentation</span><span>python</span><span>clustering</span><span>scikit-learn</span><span>scipy</span><span>unsupervised</span><span>segmentation</span></div></div>
+    </header>
+    <main>
+      <section class="kpis" id="kpis"></section>
+
+      <section class="card" id="explore">
+        <h2>Segments at a glance</h2>
+        <p class="sub">Each point is a customer, coloured by the segment Ward clustering put them in. Move the slider to cut the tree into more or fewer segments; the scores above update live. Pick the two features to plot — the clustering always uses all four (standardised).</p>
+        <div class="controls"><label for="kSel">Number of segments (k)</label><input id="kSel" type="range" min="2" max="8" step="1" value="5"><b id="kVal" class="mono"></b></div>
+        <div class="controls axis-controls">
+          <label>Horizontal <select id="xSel"></select></label>
+          <label>Vertical <select id="ySel"></select></label>
+        </div>
+        <div id="scatter"></div>
+        <div id="legend"></div>
+      </section>
+
+      <section class="card">
+        <h2>Who is in each segment</h2>
+        <p class="sub">The average customer in each segment, at the current cut. This is how a segmentation becomes something a business can act on — a high-income, high-spending group to retain; a low-frequency group to re-engage.</p>
+        <div id="summary"></div>
+      </section>
+
+      <section class="card">
+        <h2>How many segments?</h2>
+        <p class="sub">There is no single right <i>k</i>. Higher silhouette and Calinski-Harabasz are better, lower Davies-Bouldin is better. They rarely agree, so the number of segments is a judgement guided by all three and by what the business can act on. The marked row is the current cut.</p>
+        <div id="kTable"></div>
+      </section>
+
+      <section class="card">
+        <h2>How it works</h2>
+        <div class="prose">
+          <p>The four behavioural features are <b>standardised</b> (each centred and scaled to unit variance) so that income, measured in tens of thousands, does not dominate a spending score of 1–100. <b>Ward's method</b> then builds the clustering from the bottom up: it starts with every customer in their own cluster and repeatedly merges the two clusters that increase the total within-cluster variance the least, until everything is joined into one tree. <b>Cutting</b> that tree at <i>k</i> gives <i>k</i> segments.</p>
+          <p class="note">The data is a synthetic, reproducible sample of 200 customers (the notebook's exact seed), standing in for a real CRM export; the method is unchanged. The clustering and all three scores run in your browser — no server, no API key. Full notebook and report in the <a href="https://github.com/umer-78/customer-segmentation-clustering">repository</a>.</p>
+        </div>
+      </section>
+    </main>
+    <footer>Built by <a href="https://github.com/umer-78">Umer Hashmi</a> · Ward clustering &amp; cluster-quality scores computed live, matching scikit-learn / SciPy · <a href="data.json" download>Download the data behind this page</a></footer>
+  </div>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="fx.js"></script>
+</body>
+</html>

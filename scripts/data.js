@@ -23,7 +23,7 @@ const site = {
     "stocksense",
     "umer-78-llm-gateway",
     "leadflow",
-    "regex-engine",
+    "customer-segmentation-clustering",
     "warmstart"
   ],
   "projects": [
@@ -299,6 +299,7 @@ const site = {
         "unsupervised",
         "segmentation"
       ],
+      "demo": "https://umer-78.github.io/customer-segmentation-clustering/",
       "preview": "assets/previews/customer-segmentation-clustering.webp"
     },
     {
