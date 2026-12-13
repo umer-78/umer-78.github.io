@@ -1100,14 +1100,16 @@ const site = {
         "Keywords are Urdu words (agar, warna, jabtak, wapis) and identifiers must be written M…I, so a stray name is reported rather than silently accepted",
         "Hex (0x) and octal (0o) literals, strings and character literals, with malformed numbers such as 0xGZ and 0o89 and unterminated strings reported as errors of their own",
         "On the sample program it emits 146 tokens and catches all 5 planted errors",
-        "CI installs Flex, builds the scanner and runs it on the sample on every push"
+        "CI installs Flex, builds the scanner and runs it on the sample on every push; the live demo is a rule-for-rule port, checked against the Flex build on 1,500 random programs"
       ],
       "topics": [
         "flex",
         "c",
         "lexer",
         "compiler-construction"
-      ]
+      ],
+      "demo": "https://umer-78.github.io/lexical-analyzer-flex/",
+      "preview": "assets/previews/lexical-analyzer-flex.webp"
     },
     {
       "name": "compiler-parser",
@@ -1120,7 +1122,7 @@ const site = {
         "Left recursion is removed from the expression grammar (Rvalue, Mag, Term), so one token of lookahead picks every production",
         "Each production is logged as it is applied, and the parse tree is written to parsetree.txt",
         "A syntax error names what was expected and on which line, then panic-mode recovery skips to a synchronising token so one mistake does not end the parse",
-        "Built on its own linked list instead of STL containers; CI runs both stages on the sample program on every push"
+        "Built on its own linked list instead of STL containers; CI runs both stages on the sample program on every push", "The live demo parses as you type and draws the parse tree in 3D; it matches the C++ parser production for production on 700 random and mutated programs"
       ],
       "topics": [
         "cpp",
@@ -1128,7 +1130,9 @@ const site = {
         "parser",
         "ll1",
         "compiler-construction"
-      ]
+      ],
+      "demo": "https://umer-78.github.io/compiler-parser/",
+      "preview": "assets/previews/compiler-parser.webp"
     },
     {
       "name": "arcanum-of-warrior",

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lexical Analyzer: a Flex scanner for a language with Urdu keywords, live in your browser</title>
+  <meta name="description" content="Type a UHL program and watch it scanned as you type: every token and every lexical error with its line, the same output as the project's Flex scanner, and the program drawn as a 3D city of tokens.">
+  <link rel="canonical" href="https://umer-78.github.io/lexical-analyzer-flex/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lexical Analyzer: a Flex scanner, live in your browser">
+  <meta property="og:description" content="Every token and every lexical error with its line, as the Flex scanner reports them, and the program as a 3D city of tokens.">
+  <meta property="og:url" content="https://umer-78.github.io/lexical-analyzer-flex/">
+  <meta property="og:image" content="https://umer-78.github.io/lexical-analyzer-flex/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0D1015">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preload" href="../compiler-shared/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../compiler-shared/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../compiler-shared/workbench.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#bench">Skip to the scanner</a>
+  <div class="wrap">
+    <header class="top">
+      <a class="mark" href="https://umer-78.github.io/"><i aria-hidden="true"></i>Umer Hashmi</a>
+      <nav aria-label="Compiler demos">
+        <a href="./" aria-current="page">Scanner</a>
+        <a href="../compiler-parser/">Parser</a>
+        <a href="https://umer-78.github.io/#work">All projects</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <div>
+        <h1>Lexical Analyzer <span class="lang">UHL</span></h1>
+        <p>The first phase of a compiler: a Flex scanner for UHL, a small language with Urdu keywords (<code>agar</code>, <code>warna</code>, <code>jabtak</code>, <code>wapis</code>). Type below and every token and every lexical error is reported with its line, exactly as the C scanner reports them.</p>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div class="fact"><b id="nTok">0</b><span>tokens</span></div>
+        <div class="fact err"><b id="nErr">0</b><span>lexical errors</span></div>
+        <div class="fact"><b id="nLines">0</b><span>lines</span></div>
+      </div>
+    </section>
+
+    <section class="stage" id="stage" aria-label="The program drawn as a 3D city of tokens">
+      <canvas></canvas>
+      <div class="legend" id="legend"></div>
+      <p class="hint">Each block is a token at its place in the code (its line and column), as tall as it is long. Red blocks are errors, flat grey ones comments. Drag to turn, scroll to zoom, click a block to find it.</p>
+      <div class="tip3d" id="tip" hidden></div>
+      <div class="fallback">The 3D view needs WebGL. The scanner below works without it.</div>
+    </section>
+
+    <main id="bench" class="bench">
+      <section class="panel" aria-labelledby="srcTitle">
+        <div class="panel-h">
+          <h2 id="srcTitle"><label for="src">Program</label></h2>
+          <div class="chips">
+            <button type="button" id="sample">The sample program</button>
+            <button type="button" id="errors">Every kind of error</button>
+            <button type="button" id="longest">Longest match</button>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="gutter" id="gutter" aria-hidden="true"></div>
+          <div class="code"><pre id="paint" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="srcHelp"></textarea></div>
+        </div>
+        <p id="srcHelp" class="help">Scanned as you type. Click a token in the code, a row in a table or a block in the 3D view to find the same token in the other two.</p>
+      </section>
+
+      <section class="panel" aria-label="Scanner output">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabTok" aria-controls="panTok" aria-selected="true">Tokens <span class="n">0</span></button>
+          <button type="button" role="tab" id="tabErr" aria-controls="panErr" aria-selected="false">Errors <span class="n">0</span></button>
+          <button type="button" role="tab" id="tabRules" aria-controls="panRules" aria-selected="false">Rules</button>
+        </div>
+        <div class="tabpanel" id="panTok" role="tabpanel" aria-labelledby="tabTok">
+          <table><thead><tr><th scope="col">Line</th><th scope="col">Token</th><th scope="col">Lexeme</th></tr></thead><tbody id="tokBody"></tbody></table>
+        </div>
+        <div class="tabpanel" id="panErr" role="tabpanel" aria-labelledby="tabErr" hidden>
+          <table><thead><tr><th scope="col">Line</th><th scope="col">Error</th><th scope="col">Text</th></tr></thead><tbody id="errBody"></tbody></table>
+        </div>
+        <div class="tabpanel" id="panRules" role="tabpanel" aria-labelledby="tabRules" hidden>
+          <table class="rules"><thead><tr><th scope="col">#</th><th scope="col">Pattern (scanner.l)</th><th scope="col">Becomes</th></tr></thead><tbody id="ruleBody"></tbody></table>
+        </div>
+        <div class="files">
+          <button type="button" id="dlTok">Download tokens.txt</button>
+          <button type="button" id="dlErr">Download errors.txt</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="explain" aria-label="How the scanner decides">
+      <article>
+        <h3>The longest match wins</h3>
+        <p>At each point every rule is tried. The one that matches the most characters wins, and a tie goes to the rule written first. So <code>print$</code> is one keyword and not <code>print</code> then <code>$</code>, and <code>int</code> is a keyword although it also fits the pattern for a name.</p>
+      </article>
+      <article>
+        <h3>Names are written M…I</h3>
+        <p>An identifier must start with <code>M</code> and end with <code>I</code>, as in <code>McounterI</code>. Any other name, such as <code>badVariable</code> or <code>Mbadvar</code>, is reported as an invalid identifier instead of slipping through.</p>
+      </article>
+      <article>
+        <h3>Errors have their own rules</h3>
+        <ul>
+          <li><code>0xGZ</code>: an invalid hex number</li>
+          <li><code>0o89</code>: an invalid octal number</li>
+          <li><code>M"…</code> with no closing quote: an unterminated string</li>
+          <li>any other character: an unknown symbol</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>Checked against the real Flex build of <code>scanner.l</code>: the same tokens and errors, line for line, on the sample (146 tokens, 5 errors) and on 1,500 random programs.</span>
+      <span>Next phase: <a href="../compiler-parser/">the LL(1) parser</a></span>
+    </footer>
+  </div>
+</body>
+</html>

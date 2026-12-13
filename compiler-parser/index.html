@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compiler Parser: an LL(1) predictive parser with its parse tree in 3D, live in your browser</title>
+  <meta name="description" content="Type a program in a small C-like language with agar and magar and watch it scanned and parsed as you type: every production applied, every syntax error with its line, panic-mode recovery, and the parse tree in 3D.">
+  <link rel="canonical" href="https://umer-78.github.io/compiler-parser/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compiler Parser: LL(1) parsing with the parse tree in 3D">
+  <meta property="og:description" content="Every production applied, every syntax error with its line, panic-mode recovery, and the parse tree drawn in 3D.">
+  <meta property="og:url" content="https://umer-78.github.io/compiler-parser/">
+  <meta property="og:image" content="https://umer-78.github.io/compiler-parser/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0D1015">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preload" href="../compiler-shared/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../compiler-shared/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../compiler-shared/workbench.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#bench">Skip to the parser</a>
+  <div class="wrap">
+    <header class="top">
+      <a class="mark" href="https://umer-78.github.io/"><i aria-hidden="true"></i>Umer Hashmi</a>
+      <nav aria-label="Compiler demos">
+        <a href="../lexical-analyzer-flex/">Scanner</a>
+        <a href="./" aria-current="page">Parser</a>
+        <a href="https://umer-78.github.io/#work">All projects</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <div>
+        <h1>Compiler Parser <span class="lang">LL(1)</span></h1>
+        <p>A two-stage compiler front end for a small C-like language with <code>agar</code> (if), <code>magar</code> (else), <code>for</code> and <code>loop</code>. A Flex scanner turns the source into tokens; a predictive parser with one token of lookahead turns the tokens into a parse tree. Type below and both run as you type.</p>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div class="fact"><b id="nTok">0</b><span>tokens</span></div>
+        <div class="fact"><b id="nProd">0</b><span>productions</span></div>
+        <div class="fact err"><b id="nErr">0</b><span>errors</span></div>
+      </div>
+    </section>
+
+    <section class="stage" id="stage" aria-label="The parse tree in 3D">
+      <canvas></canvas>
+      <div class="legend" id="legend"></div>
+      <p class="hint">The parse tree: the program at the top, each level a ring further out, the tokens at the tips. Chains of one-child rules are drawn as one node. Drag to turn, scroll to zoom, point at a node to see its rule and its code.</p>
+      <div class="tip3d" id="tip" hidden></div>
+      <div class="fallback">The 3D view needs WebGL. The parser below works without it.</div>
+    </section>
+
+    <main id="bench" class="bench">
+      <section class="panel" aria-labelledby="srcTitle">
+        <div class="panel-h">
+          <h2 id="srcTitle"><label for="src">Program</label></h2>
+          <div class="chips">
+            <button type="button" id="sample">The sample program</button>
+            <button type="button" id="errors">Syntax errors</button>
+            <button type="button" id="precedence">Precedence</button>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="gutter" id="gutter" aria-hidden="true"></div>
+          <div class="code"><pre id="paint" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="srcHelp"></textarea></div>
+        </div>
+        <p id="srcHelp" class="help">Scanned and parsed as you type. Point at a node in the 3D tree, or click a token or an error, to light up its code.</p>
+      </section>
+
+      <section class="panel" aria-label="Parser output">
+        <p class="verdict" id="verdict" role="status"></p>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabProd" aria-controls="panProd" aria-selected="true">Productions <span class="n">0</span></button>
+          <button type="button" role="tab" id="tabTree" aria-controls="panTree" aria-selected="false">Parse tree</button>
+          <button type="button" role="tab" id="tabErr" aria-controls="panErr" aria-selected="false">Errors <span class="n">0</span></button>
+          <button type="button" role="tab" id="tabTok" aria-controls="panTok" aria-selected="false">Tokens <span class="n">0</span></button>
+          <button type="button" role="tab" id="tabGram" aria-controls="panGram" aria-selected="false">Grammar</button>
+        </div>
+        <div class="tabpanel" id="panProd" role="tabpanel" aria-labelledby="tabProd"><ol class="prods" id="prodList"></ol></div>
+        <div class="tabpanel" id="panTree" role="tabpanel" aria-labelledby="tabTree" hidden><div id="treeView"></div></div>
+        <div class="tabpanel" id="panErr" role="tabpanel" aria-labelledby="tabErr" hidden>
+          <table><thead><tr><th scope="col">Line</th><th scope="col">What happened</th><th scope="col">Found by</th></tr></thead><tbody id="errBody"></tbody></table>
+        </div>
+        <div class="tabpanel" id="panTok" role="tabpanel" aria-labelledby="tabTok" hidden>
+          <table><thead><tr><th scope="col">Line</th><th scope="col">Token</th><th scope="col">Lexeme</th></tr></thead><tbody id="tokBody"></tbody></table>
+        </div>
+        <div class="tabpanel" id="panGram" role="tabpanel" aria-labelledby="tabGram" hidden>
+<pre class="grammar"><b>Function</b>     → Type identifier ( ArgList ) CompoundStmt
+<b>ArgList</b>      → Arg { , Arg }
+<b>Arg</b>          → Type identifier
+<b>Declaration</b>  → Type IdentList ;
+<b>Type</b>         → int | float
+<b>IdentList</b>    → identifier , IdentList | identifier
+<b>Stmt</b>         → ForStmt | LoopStmt | IfStmt | CompoundStmt
+               | Declaration | Expr ; | ;
+<b>ForStmt</b>      → for ( Expr ; OptExpr ; OptExpr ) Stmt
+<b>OptExpr</b>      → Expr | ε
+<b>LoopStmt</b>     → loop ( Expr ) Stmt
+<b>IfStmt</b>       → agar ( Expr ) Stmt MagarPart
+<b>MagarPart</b>    → magar Stmt | ε
+<b>CompoundStmt</b> → { StmtList }
+<b>StmtList</b>     → Stmt StmtList | ε
+<b>Expr</b>         → identifier = Expr | Rvalue
+<b>Rvalue</b>       → Mag Rvalue′     <b>Rvalue′</b> → Compare Mag Rvalue′ | ε
+<b>Compare</b>      → == | &lt; | &gt; | &lt;= | &gt;= | != | &lt;&gt;
+<b>Mag</b>          → Term Mag′       <b>Mag′</b>    → + Term Mag′ | - Term Mag′ | ε
+<b>Term</b>         → Factor Term′    <b>Term′</b>   → * Factor Term′ | / Factor Term′ | ε
+<b>Factor</b>       → ( Expr ) | identifier | number</pre>
+        </div>
+        <div class="files">
+          <button type="button" id="dlTok">Download tokens.txt</button>
+          <button type="button" id="dlTree">Download parsetree.txt</button>
+          <button type="button" id="dlErr">Download errors.txt</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="explain" aria-label="How the parser works">
+      <article>
+        <h3>One token of lookahead</h3>
+        <p>Each rule is chosen by the next token alone: <code>agar</code> starts an if, <code>for</code> a for loop, a type a declaration. The one place it looks further is an expression: a name followed by <code>=</code> is an assignment, anything else a value.</p>
+      </article>
+      <article>
+        <h3>Left recursion removed</h3>
+        <p>A rule like <code>Term → Term * Factor</code> would make a predictive parser call itself forever. It is rewritten as <code>Term → Factor Term′</code>, which is why * and / end up deeper in the tree than + and -, and both deeper than the comparisons.</p>
+      </article>
+      <article>
+        <h3>Panic-mode recovery</h3>
+        <p>On a syntax error the parser says what it expected and on which line, then skips ahead to a <code>;</code>, <code>}</code> or <code>)</code> and carries on, so one mistake does not end the parse. A stray token no rule can start with is skipped with a note.</p>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>Checked against the real programs (the Flex scanner and the C++ parser): the same tokens, productions and errors, line for line, on the sample and on 700 random and mutated programs.</span>
+      <span>Previous phase: <a href="../lexical-analyzer-flex/">the scanner</a></span>
+    </footer>
+  </div>
+</body>
+</html>
