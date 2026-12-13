@@ -547,8 +547,8 @@ const site = {
       "title": "Weather Now",
       "category": "Applications & services",
       "language": "JavaScript",
-      "summary": "Live weather over a 3D sky of the weather itself, with a 10-day forecast, air quality and a globe that zooms down to street level, on the keyless Open-Meteo API.",
-      "highlights": ["A three.js sky drawn from the forecast: sun on its arc, the moon in its real phase, clouds by cover drifting with the real wind, rain, snow, lightning and mist", "A globe that hands over to an OpenStreetMap street map past its last zoom, down to single houses", "Rain check: when rain or snow is next likely in the coming 24 hours", "Air quality, UV, wind with gusts, pressure trend, visibility and moon phase, each with what it means", "Works from the keyboard and a screen reader; a strict Content-Security-Policy and checked API answers", "No API key, so it runs anywhere", "47 tests with Node's built-in test runner"],
+      "summary": "Live weather in a 3D world you fly through: from a field under the real sky, up through the clouds to a globe in space, with a 10-day forecast, air quality and street maps, on the keyless Open-Meteo API.",
+      "highlights": ["A three.js world made in code: fields, woods and power lines under the real sky, with the sun on its arc, the moon in its real phase, 3D clouds drifting on the real wind, rain, snow, lightning and mist", "Scrolling flies the camera up through the clouds into space, where the globe shows night wherever it is night now", "A globe that hands over to a street map past its last zoom, down to single houses, with names in English", "Rain check: when rain or snow is next likely in the coming 24 hours", "Air quality, UV, wind with gusts, pressure trend, visibility and moon phase, each with what it means", "Works from the keyboard and a screen reader; a strict Content-Security-Policy and checked API answers", "No API key, so it runs anywhere", "59 tests with Node's built-in test runner"],
       "topics": [
         "javascript",
         "weather",
