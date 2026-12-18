@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+# local package downloads and build leftovers never belong in the site
+*.whl
+*.tar.gz
