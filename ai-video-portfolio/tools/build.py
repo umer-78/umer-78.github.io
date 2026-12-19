@@ -43,6 +43,15 @@ I_CUT = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="cur
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' "
            "rx='7' fill='%23050508'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' "
            "text-anchor='middle' fill='%236366f1'%3EUH%3C/text%3E%3C/svg%3E")
+CSP = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; script-src-attr 'none'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; upgrade-insecure-requests"
+UPLOAD_DATE = "2026-11-16"  # the day these videos went up on the site
+
+
+def json_ld(data):
+    """Structured data for search engines, safe to put inside a <script> element."""
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
 NAV = [("Work", "work/index.html"), ("About", "about/index.html"), ("Services", "services/index.html"),
        ("Contact", "contact/index.html")]
 
@@ -58,7 +67,7 @@ def ratio(slug):
 
 
 def page(path, active, title, desc, main, og_image="media/posters/burger-commercial.jpg", preloader=False,
-         base=None, extra_js=(), body_class=""):
+         base=None, extra_js=(), body_class="", ld=None):
     depth = path.count("/")
     R = "" if base else "../" * depth
     def link(n, h):
@@ -73,10 +82,13 @@ def page(path, active, title, desc, main, og_image="media/posters/burger-commerc
     scripts = "".join(f'  <script src="{R}{s}" defer></script>\n' for s in
                       ["vendor/three.min.js", "vendor/gsap.min.js", "vendor/ScrollTrigger.min.js",
                        "js/three-scene.js", "js/main.js", *extra_js])
+    og_w, og_h = image_size(og_image)
+    ld_tag = f'\n  <script type="application/ld+json">{json_ld(ld)}</script>' if ld else ""
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="{CSP}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {f'<base href="{base}" />' if base else ''}
   <title>{E(title)}</title>
@@ -85,14 +97,19 @@ def page(path, active, title, desc, main, og_image="media/posters/burger-commerc
   <meta property="og:type" content="website" />
   <meta property="og:title" content="{E(title)}" />
   <meta property="og:description" content="{E(desc)}" />
+  <meta property="og:url" content="{E(canon)}" />
+  <meta property="og:site_name" content="{E(SITE_TITLE)}" />
   <meta property="og:image" content="{E(SITE_URL + og_image)}" />
+  <meta property="og:image:width" content="{og_w}" />
+  <meta property="og:image:height" content="{og_h}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#050508" />
   <link rel="icon" href="{FAVICON}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{R}styles/main.css" />
-  <link rel="stylesheet" href="{R}styles/site.css" />
+  <link rel="stylesheet" href="{R}styles/site.css" />{ld_tag}
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
 {pre}  <canvas id="three-canvas" aria-hidden="true"></canvas>
@@ -182,13 +199,12 @@ page("index.html", None, SITE_TITLE,
 # ── Work: the one place every video is listed ────────────────────────────────
 feat = []
 for i, p in enumerate(ADS):
-    rtl = ' style="direction:rtl"' if i % 2 else ""
-    ltr = ';direction:ltr' if i % 2 else ""
+    flip = " work-feature--flip" if i % 2 else ""  # every other feature shows its poster on the right
     bg = p["poster"]
     pos = "center 30%" if p["orient"] == "portrait" else "center"
-    feat.append(f"""      <a class="work-feature" href="{p['slug']}/index.html" data-preview="../{p['video']}"{rtl}>
-        <div class="work-feature__poster" style="background-image:url(../{bg});background-position:{pos}{ltr}"><span class="work-feature__play"><span>{PLAY}</span></span></div>
-        <div class="work-feature__body"{' style="direction:ltr"' if i % 2 else ''}>
+    feat.append(f"""      <a class="work-feature{flip}" href="{p['slug']}/index.html" data-preview="../{p['video']}">
+        <div class="work-feature__poster" style="background-image:url(../{bg});background-position:{pos}"><span class="work-feature__play"><span>{PLAY}</span></span></div>
+        <div class="work-feature__body">
           <span class="work-feature__cat">Spec ad &middot; {dur(p['slug'])} &middot; {ratio(p['slug'])}</span>
           <h3 class="work-feature__title">{E(p['title'])}</h3>
           <p class="work-feature__desc">{E(p['short'])}</p>
@@ -279,7 +295,17 @@ for i, p in enumerate(ordered):
     <div class="project__pager"><a class="project__pager-btn" href="../{prev_p['slug']}/index.html"><span>Previous</span>{E(prev_p['title'])}</a><a class="project__pager-btn project__pager-btn--next" href="../{next_p['slug']}/index.html"><span>Next</span>{E(next_p['title'])}</a></div>
   </section>"""
     kind = "AI video ad" if p["kind"] == "ad" else "AI video shot"
-    page(f"work/{s}/index.html", "Work", f"{p['title']} — {kind} by Umer Hashmi", p["desc"], body, og_image=p["poster"])
+    secs = round(m["dur"])
+    video_ld = {
+        "@context": "https://schema.org", "@type": "VideoObject",
+        "name": p["title"], "description": p["desc"],
+        "thumbnailUrl": SITE_URL + p["poster"], "contentUrl": SITE_URL + p["video"],
+        "uploadDate": UPLOAD_DATE, "duration": f"PT{secs // 60}M{secs % 60}S" if secs >= 60 else f"PT{secs}S",
+        "width": m["w"], "height": m["h"], "url": f"{SITE_URL}work/{s}/",
+        "creator": {"@type": "Person", "name": "Umer Hashmi", "url": PORTFOLIO},
+    }
+    page(f"work/{s}/index.html", "Work", f"{p['title']} — {kind} by Umer Hashmi", p["desc"], body, og_image=p["poster"],
+         ld=video_ld)
 
 # ── About ────────────────────────────────────────────────────────────────────
 about = f"""  <section class="section section--about" id="about">
