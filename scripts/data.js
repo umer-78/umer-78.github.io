@@ -512,7 +512,7 @@ const site = {
       "category": "Applications & services",
       "language": "TypeScript",
       "summary": "Kanban board in React and TypeScript with keyboard moves as well as drag and drop, plus inline tags and filtering.",
-      "highlights": ["Every drag has a keyboard equivalent, so the board works without a mouse", "Cards glide between columns with Motion, and reduced-motion settings are respected", "Strict TypeScript, no any", "21 tests with Vitest and Testing Library"],
+      "highlights": ["Every drag has a keyboard equivalent, so the board works without a mouse", "Cards glide between columns with Motion, and reduced-motion settings are respected", "Strict TypeScript, no any", "23 tests with Vitest and Testing Library"],
       "topics": [
         "react",
         "typescript",
@@ -586,7 +586,7 @@ const site = {
       "category": "Applications & services",
       "language": "JavaScript",
       "summary": "Installable crypto markets site: live prices and charts, indicator signals, a paper-trading simulator and a price-range forecast whose accuracy is measured and published, including where it does no better than a simple baseline. Educational, not financial advice.",
-      "highlights": ["The forecast blends seven models, from chart-pattern matching to gradient-boosted trees and a neural network, each validated walk-forward and weighted by its measured accuracy", "It publishes its own record: the 80% price range held 79–80.1% of the time across about 540,000 tests on 106 coins, while direction calls did not beat a simple baseline and are never shown as buy or sell", "An assistant answers from live data and the tested models, says what each answer was based on, and an optional on-device model only rewords it, checked for invented figures", "A paper-trading simulator that shows its walk-forward losses and when holding did better; it never places a trade or asks for keys", "Its own design and a live 3D world made like a luxury watch: the top coins are the pockets of a roulette wheel, lit green or red by their last 24 hours, with a tourbillon beside it and Bitcoin's real candles behind"],
+      "highlights": ["The forecast blends seven models, from chart-pattern matching to gradient-boosted trees and a neural network, each validated walk-forward and weighted by its measured accuracy", "It publishes its own record: its 50%, 80% and 90% price ranges held within 1.3 points of target on every chart across about 540,000 tests on 106 coins, while direction calls did not beat a simple baseline and are never shown as buy or sell", "An assistant answers from live data and the tested models, says what each answer was based on, and an optional on-device model only rewords it, checked for invented figures", "Three trading accounts side by side: your demo trades, real trades you record, and an AI trader on simulated money that keeps running in the cloud with the page closed, shown against simply holding; it never places a real trade or asks for keys", "Its own design and a live 3D world made like a luxury watch: the top coins are the pockets of a roulette wheel, lit green or red by their last 24 hours, with a tourbillon beside it and Bitcoin's real candles behind"],
       "topics": [
         "javascript",
         "pwa",
@@ -1051,9 +1051,9 @@ const site = {
       "summary": "Inventory forecasting for Shopify (shipped as Forelark), built as a replacement for Stocky after it shut down in August 2026. It reads a store's real sales history, projects days-to-stockout per variant, and suggests reorder quantities \u2014 with the arithmetic shown behind every number.",
       "highlights": [
         "Explainable forecasts: average daily sales, lead-time demand, safety stock, reorder point and suggested order quantity are each shown, not a black-box prediction",
-        "Seasonality is simple day-of-week index math; plan limits, billing and the three mandated GDPR webhooks are all enforced server-side",
+        "Six forecasting models built from scratch (averages, exponential smoothing, damped trend, Holt-Winters weekly pattern, Croston for slow sellers), back-tested on each variant's last 4 weeks so the most accurate one is used; on a simulated catalog this halves 14-day demand error against a plain average",
         "202 tests across forecasting, billing, import and the AI-assistant (MCP) endpoint, which stores keys only as scrypt hashes and is rate-limited",
-        "A Remix + Shopify App Bridge embedded app with Polaris UI and a Prisma data layer"
+        "A Remix + Shopify App Bridge embedded app with Polaris UI and a Prisma data layer; plan limits, billing and the three mandated GDPR webhooks are enforced server-side"
       ],
       "topics": [
         "typescript",
@@ -1073,7 +1073,7 @@ const site = {
       "language": "TypeScript",
       "summary": "An AI receptionist and lead pipeline for dental clinics: it answers patients on the clinic's website 24/7 from the clinic's own knowledge base, books real open slots, spots emergencies, scores leads with the reason for every point, and follows up until the lead books, replies or opts out.",
       "highlights": [
-        "The AI receptionist is held to verified clinic guidelines \u2014 it never invents pricing and refuses medical diagnoses",
+        "The AI receptionist answers from 69 patient-information articles checked against published sources (ADA, NHS, CDC, NIH and others) and each clinic's own policies \u2014 it never invents pricing and refuses medical diagnoses",
         "Lead scores from 0 to 100 with the reason for every point (treatment value, booking, urgency), not an opaque number",
         "Multi-tenant by construction: each practice's leads, calendar and knowledge base are isolated, checked by an in-app test runner",
         "The AI runs on the clinic's own server (localbrain, no third-party AI or API keys); a cloud LLM can optionally answer open questions, while emergencies, booking and prices stay with the built-in engine. Express, React, Postgres via Drizzle; strict CSP on the dashboard"
