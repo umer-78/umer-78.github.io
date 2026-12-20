@@ -6,8 +6,8 @@
 const site = {
   "owner": "umer-78",
   "name": "Umer Hashmi",
-  "tagline": "I build security tools, machine learning and LLM systems, and applications that hold up when you put them through real tests.",
-  "intro": "Every project below runs today, and every public one comes with real output in its README, a test suite that catches regressions, and CI that proves it builds on a clean machine. Click through to the code.",
+  "tagline": "I build LLM apps, AI automation and full-stack web products, and I ship every one with tests, CI and a live demo you can try.",
+  "intro": "Based in Lahore, I have three and a half years of part-time commercial work behind me. Everything here runs today: each public project has real output in its README, tests that catch regressions and CI that builds it on a clean machine.",
   "categories": [
     "Security & networking",
     "Machine learning & AI",

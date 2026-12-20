@@ -97,9 +97,8 @@ function renderHeader() {
   const languages = languageCounts(projects);
   const stats = [
     { label: 'Projects', value: projects.length },
-    { label: 'Environments', value: projects.length },
-    { label: 'Languages', value: languages.length, title: languages.map((l) => l.name).join(' · ') },
     { label: 'Live demos', value: projects.filter((p) => p.demo).length },
+    { label: 'Languages', value: languages.length, title: languages.map((l) => l.name).join(' · ') },
   ];
   $('stats').innerHTML = stats
     .map(({ label, value, title }) => `<div class="stat"${title ? ` title="${escapeHtml(title)}"` : ''}>
@@ -133,7 +132,7 @@ function countUp() {
 function renderFeatured() {
   const list = (site.featured || []).map((name) => byName.get(name)).filter(Boolean);
   $('featured').innerHTML = list
-    .map(({ project, index }) => {
+    .map(({ project, index }, order) => {
       const style = CATEGORY_STYLE[project.category] || {};
       const env = environmentFor(project, index);
       const media = project.preview
@@ -145,7 +144,7 @@ function renderFeatured() {
     <span class="feat-world"><span>Enter</span> ${escapeHtml(env.title)}</span>
   </a>
   <div class="feat-body">
-    <p class="feat-no"><span>No. ${pad2(index + 1)}</span><i class="gem-dot" aria-hidden="true"></i>${escapeHtml(style.gem || '')} · ${escapeHtml(project.category)}</p>
+    <p class="feat-no"><span>${pad2(order + 1)} / ${pad2(list.length)}</span><i class="gem-dot" aria-hidden="true"></i>${escapeHtml(style.gem || '')} · ${escapeHtml(project.category)}</p>
     <h3 class="feat-title"><a href="${envHref(project.name)}" data-enter="${escapeHtml(project.name)}">${escapeHtml(project.title)}</a></h3>
     <p class="feat-sum">${escapeHtml(project.summary)}</p>
     <p class="meta" data-repo="${escapeHtml(project.name)}">${metaInner(project)}</p>
@@ -457,6 +456,20 @@ function trapFocus(event) {
 }
 
 // ----------------------------------------------------------- small touches
+
+// On phones the section links live in a small menu; it closes once a link is picked,
+// on Escape, and on a tap anywhere else.
+const navMenu = $('nav-menu');
+if (navMenu) {
+  navMenu.addEventListener('click', (e) => { if (e.target.closest('a')) navMenu.open = false; });
+  document.addEventListener('click', (e) => { if (navMenu.open && !navMenu.contains(e.target)) navMenu.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.open) {
+      navMenu.open = false;
+      navMenu.querySelector('summary').focus();
+    }
+  });
+}
 
 // The nav takes a glass background once the page moves.
 const nav = $('nav');
