@@ -23,7 +23,7 @@ const site = {
     "stocksense",
     "umer-78-llm-gateway",
     "leadflow",
-    "customer-segmentation-clustering",
+    "rag-document-qa",
     "warmstart"
   ],
   "projects": [
