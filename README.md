@@ -32,8 +32,8 @@ is the same index on a still background.
   gem and the angle the camera comes in from), and the name itself is engraved in a
   ring of gold round it, so no two are alike. Drag to look around, scroll to zoom,
   ← → to travel to the next project, Escape to go back.
-- **The collection.** The newest work, each with a still of its live demo.
-- **The index.** Every project, searchable across titles, summaries, topics and
+- **Selected work.** Eight projects to start with, each with a still of its live demo.
+- **Every project.** The full list, searchable across titles, summaries, topics and
   highlights, with category chips, live counts, and a still of the demo that
   follows the pointer. Filters and the open project live in the URL
   (`?q=…&c=…&p=…`), so any view can be linked to and reloaded.

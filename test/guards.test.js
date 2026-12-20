@@ -32,3 +32,19 @@ test('no duplicate project stands in for another', () => {
   assert.equal(new Set(titles).size, titles.length);
   assert.ok(!site.projects.some((p) => p.name === 'treasure-hunt'), 'the prototype is folded into GD_PROJECT');
 });
+
+test('the hero says who this is, what they do and where, before any script runs', () => {
+  const hero = html.slice(html.indexOf('<header class="hero"'), html.indexOf('</header>', html.indexOf('<header class="hero"')));
+  assert.match(hero, /full-stack engineer/i, 'the role');
+  assert.match(hero, /Lahore/, 'the city');
+  assert.match(hero, /Open to software roles/, 'that he is available');
+});
+
+test('phones get a menu with every section link the header has', () => {
+  const links = (block) => [...block.matchAll(/href="(#[a-z]+)"/g)].map((m) => m[1]);
+  const header = html.slice(html.indexOf('<nav class="nav-links"'), html.indexOf('</nav>', html.indexOf('<nav class="nav-links"')));
+  const sheet = html.slice(html.indexOf('<nav class="nav-sheet"'), html.indexOf('</nav>', html.indexOf('<nav class="nav-sheet"')));
+  assert.ok(links(header).length >= 4);
+  assert.deepEqual(links(sheet), links(header));
+  for (const id of links(header)) assert.match(html, new RegExp(`id="${id.slice(1)}"`), `${id} has a section`);
+});
