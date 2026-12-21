@@ -1109,3 +1109,34 @@ html:not(.webgl) .env-hint { display: none; }
 @media (max-width: 380px) {
   .brand-name { display: none; }
 }
+
+/* ---------------------------------------------------------------- the tour player */
+
+.tour-open { background: none; border: 0; padding: 0; cursor: pointer; }
+.env-actions .tour-open { padding: 0 26px; border: 1px solid var(--line-strong); }
+.tour {
+  width: min(1100px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raise);
+  color: var(--text);
+  box-shadow: 0 50px 120px -30px rgba(0, 0, 0, 0.95);
+}
+.tour::backdrop { background: rgba(7, 7, 8, 0.82); backdrop-filter: blur(6px); }
+.tour-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px 12px 20px; }
+.tour-title { margin: 0; font: 400 1.25rem/1.2 var(--serif); color: var(--ivory); }
+.tour-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.tour-close:hover { border-color: var(--gold); color: var(--gold-hi); }
+.tour video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }

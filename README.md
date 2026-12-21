@@ -33,6 +33,7 @@ is the same index on a still background.
   ring of gold round it, so no two are alike. Drag to look around, scroll to zoom,
   ← → to travel to the next project, Escape to go back.
 - **Selected work.** Eight projects to start with, each with a still of its live demo.
+- **Narrated tours.** AdForge Studio, CoinVantage and LeadFlow AI each have a short narrated walkthrough of the live demo, played in a dialog from their cards.
 - **Every project.** The full list, searchable across titles, summaries, topics and
   highlights, with category chips, live counts, and a still of the demo that
   follows the pointer. Filters and the open project live in the URL

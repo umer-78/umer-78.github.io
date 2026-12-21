@@ -79,6 +79,11 @@ function codeLink(project, className = '') {
   return `<a class="${className}" href="${escapeHtml(repoUrl(project))}">Code <span aria-hidden="true">↗</span></a>`;
 }
 
+function tourButton(project, className = 'link-quiet', label = 'Watch the tour') {
+  if (!project.video) return '';
+  return `<button class="${className} tour-open" type="button" data-tour="${escapeHtml(project.name)}">${label} <span aria-hidden="true">▶</span></button>`;
+}
+
 function demoLink(project, className = '', label = 'Live demo') {
   if (!project.demo) return '';
   return `<a class="${className}" href="${escapeHtml(project.demo)}">${label} <span aria-hidden="true">↗</span></a>`;
@@ -150,6 +155,7 @@ function renderFeatured() {
     <p class="meta" data-repo="${escapeHtml(project.name)}">${metaInner(project)}</p>
     <p class="feat-links">
       <a class="link-gold" href="${envHref(project.name)}" data-enter="${escapeHtml(project.name)}">Enter its environment <span aria-hidden="true">→</span></a>
+      ${tourButton(project)}
       ${demoLink(project, 'link-quiet')}
       ${codeLink(project, 'link-quiet')}
     </p>
@@ -310,7 +316,7 @@ function envHtml(project, index) {
 <ol class="env-points">${points}</ol>
 <ul class="tags">${tags}</ul>
 <p class="meta" data-repo="${escapeHtml(project.name)}">${metaInner(project)}</p>
-<div class="env-actions">${demoLink(project, 'btn gold', 'Visit the live demo')}${project.private ? '' : `<a class="btn ghost" href="${escapeHtml(repoUrl(project))}">View the source <span aria-hidden="true">↗</span></a>`}</div>
+<div class="env-actions">${demoLink(project, 'btn gold', 'Visit the live demo')}${tourButton(project, 'btn ghost', 'Watch the tour')}${project.private ? '' : `<a class="btn ghost" href="${escapeHtml(repoUrl(project))}">View the source <span aria-hidden="true">↗</span></a>`}</div>
 ${shot}`;
 }
 
@@ -456,6 +462,24 @@ function trapFocus(event) {
 }
 
 // ----------------------------------------------------------- small touches
+
+// A short narrated tour of a project plays in a dialog, and stops when it closes.
+const tour = $('tour');
+const tourVideo = $('tour-video');
+document.addEventListener('click', (e) => {
+  const opener = e.target.closest('[data-tour]');
+  if (!opener || !tour?.showModal) return;
+  const project = byName.get(opener.dataset.tour)?.project;
+  if (!project?.video) return;
+  $('tour-title').textContent = `${project.title}: a short tour`;
+  tourVideo.poster = project.videoPoster || '';
+  tourVideo.src = project.video;
+  tour.showModal();
+  tourVideo.play().catch(() => {});
+});
+$('tour-close')?.addEventListener('click', () => tour.close());
+tour?.addEventListener('click', (e) => { if (e.target === tour) tour.close(); });
+tour?.addEventListener('close', () => { tourVideo.pause(); tourVideo.removeAttribute('src'); tourVideo.load(); });
 
 // On phones the section links live in a small menu; it closes once a link is picked,
 // on Escape, and on a tap anywhere else.
