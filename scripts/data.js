@@ -594,6 +594,8 @@ const site = {
         "charts"
       ],
       "demo": "https://umer-78.github.io/coinvantage/",
+      "video": "assets/videos/coinvantage.mp4",
+      "videoPoster": "assets/videos/coinvantage.jpg",
       "preview": "assets/previews/coinvantage.webp"
     },
     {
@@ -1087,6 +1089,8 @@ const site = {
         "saas"
       ],
       "demo": "https://umer-78.github.io/leadflow/",
+      "video": "assets/videos/leadflow.mp4",
+      "videoPoster": "assets/videos/leadflow.jpg",
       "preview": "assets/previews/leadflow.webp"
     },
     {
@@ -1175,6 +1179,8 @@ const site = {
         "supabase"
       ],
       "demo": "https://adforge-studio-sage.vercel.app",
+      "video": "assets/videos/adforge-studio.mp4",
+      "videoPoster": "assets/videos/adforge-studio.jpg",
       "preview": "assets/previews/adforge-studio.webp"
     }
   ]

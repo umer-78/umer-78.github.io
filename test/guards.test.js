@@ -48,3 +48,16 @@ test('phones get a menu with every section link the header has', () => {
   assert.deepEqual(links(sheet), links(header));
   for (const id of links(header)) assert.match(html, new RegExp(`id="${id.slice(1)}"`), `${id} has a section`);
 });
+
+test('every walkthrough video and its poster exist, and only projects with a demo have one', async () => {
+  const { existsSync } = await import('node:fs');
+  const withVideo = site.projects.filter((p) => p.video);
+  assert.ok(withVideo.length >= 1);
+  for (const p of withVideo) {
+    assert.ok(p.demo, `${p.name} has a demo`);
+    assert.match(p.video, /^assets\/videos\/[a-z0-9-]+\.mp4$/);
+    assert.ok(existsSync(new URL(`../${p.video}`, import.meta.url)), `${p.video} exists`);
+    assert.ok(p.videoPoster && existsSync(new URL(`../${p.videoPoster}`, import.meta.url)), `${p.name} poster exists`);
+  }
+  assert.match(html, /<dialog class="tour" id="tour"/);
+});
