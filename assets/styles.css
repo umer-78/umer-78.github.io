@@ -607,8 +607,8 @@ main > section {
   pointer-events: none;
 }
 .feat-media img {
-  object-position: left center;
-  transform-origin: left center;
+  object-position: center top;
+  transform-origin: center top;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -803,7 +803,7 @@ main > section {
   transition: opacity 0.35s var(--ease), scale 0.5s var(--ease);
 }
 .peek.on { opacity: 1; scale: 1; }
-.peek img { width: 100%; height: 100%; object-fit: cover; }
+.peek img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 html.env-open .peek { display: none; }
 
 /* ---------------------------------------------------------------- commission & foot */
@@ -975,9 +975,9 @@ html:not(.webgl) .env {
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 16 / 10;
 }
-.env-shot img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: transform 1s var(--ease), opacity 0.4s; }
+.env-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: 0.9; transition: transform 1s var(--ease), opacity 0.4s; }
 .env-shot:hover img { transform: scale(1.04); opacity: 1; }
 
 .env-hint {
