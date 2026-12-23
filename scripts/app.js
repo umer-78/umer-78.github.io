@@ -141,7 +141,7 @@ function renderFeatured() {
       const style = CATEGORY_STYLE[project.category] || {};
       const env = environmentFor(project, index);
       const media = project.preview
-        ? `<img src="${escapeHtml(project.preview)}" alt="" loading="lazy" decoding="async" width="1280" height="520">`
+        ? `<img src="${escapeHtml(project.preview)}" alt="" loading="lazy" decoding="async" width="1440" height="900">`
         : `<span class="feat-monogram" aria-hidden="true">${escapeHtml(project.title.charAt(0))}</span>`;
       return `<li class="feat" style="${gemVars(project.category)}">
   <a class="feat-media" href="${envHref(project.name)}" data-enter="${escapeHtml(project.name)}" tabindex="-1" aria-hidden="true">
@@ -304,7 +304,7 @@ function envHtml(project, index) {
     .join('');
   const tags = (project.topics || []).map((tag) => `<li>${escapeHtml(tag)}</li>`).join('');
   const target = project.demo || (project.private ? '' : repoUrl(project));
-  const img = project.preview ? `<img src="${escapeHtml(project.preview)}" alt="Preview of ${escapeHtml(project.title)}" loading="lazy" decoding="async" width="1280" height="520">` : '';
+  const img = project.preview ? `<img src="${escapeHtml(project.preview)}" alt="Preview of ${escapeHtml(project.title)}" loading="lazy" decoding="async" width="1440" height="900">` : '';
   // the picture links to the demo, or the code; a private project without a demo has neither to offer
   const shot = !img ? '' : target
     ? `<a class="env-shot" href="${escapeHtml(target)}" tabindex="-1" aria-hidden="true">${img}</a>`
