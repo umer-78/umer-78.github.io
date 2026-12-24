@@ -70,6 +70,7 @@ export const PROJECT_ENVIRONMENT = {
   'sentiment-analyzer': 'silk',
   'pebble-lang': 'oracle',
   'umer-78-llm-gateway': 'oracle',
+  kairo: 'vault',
   'llm-arbitration': 'oracle',
   slotfill: 'oracle',
   loadgun: 'maelstrom',

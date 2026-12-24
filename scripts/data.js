@@ -640,6 +640,28 @@ const site = {
       "preview": "assets/previews/umer-78-llm-gateway.webp"
     },
     {
+      "name": "kairo",
+      "title": "Kairo",
+      "category": "LLM engineering",
+      "language": "TypeScript",
+      "summary": "A personal AI workspace you run on your own server: chat with memory, live research, multi-step agents, a data lab, code lab, image and video studio, model fine-tuning and permission-based actions on a Mac, all stored in PostgreSQL.",
+      "highlights": [
+        "Works on a free text and image tier out of the box, and switches to OpenAI, Anthropic, Gemini, Replicate, Ollama, ComfyUI or any OpenAI-compatible endpoint when a key or URL is added",
+        "Agents chain reasoning, research, media and delivery steps, run on a schedule or a webhook, and keep the evidence of every run",
+        "A dependency-free Mac companion reaches only the folders you share, signs each call with its own device token, and holds risky actions for your approval",
+        "Optional password sign-in with signed HTTP-only sessions; API keys never leave the server; CI type-checks, lints and builds against a fresh PostgreSQL"
+      ],
+      "topics": [
+        "typescript",
+        "nextjs",
+        "react",
+        "postgresql",
+        "llm",
+        "agents"
+      ],
+      "preview": "assets/previews/kairo.webp"
+    },
+    {
       "name": "groundtruth",
       "title": "Groundtruth",
       "category": "LLM engineering",
