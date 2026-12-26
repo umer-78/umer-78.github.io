@@ -28,6 +28,7 @@ export function timeAgo(iso, now = Date.now()) {
   const then = Date.parse(iso);
   if (!Number.isFinite(then)) return '';
   const s = Math.max(0, Math.round((now - then) / 1000));
+  /** @type {Array<[string, number]>} */
   const steps = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
   for (const [unit, size] of steps) {
     const n = Math.floor(s / size);

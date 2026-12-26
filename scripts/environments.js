@@ -87,16 +87,12 @@ export const PROJECT_ENVIRONMENT = {
   'ai-feature-flags': 'grove',
   casefile: 'grove',
   'recommender-engine': 'nebula',
-  'customer-segmentation-clustering': 'nebula',
   'judge-calibration': 'nebula',
   'eval-dataset-generator': 'nebula',
   'customer-churn-prediction': 'neural',
   'neural-network-from-scratch': 'neural',
   'ml-model-serving-api': 'neural',
   distill: 'neural',
-  'lexical-analyzer-flex': 'oracle',
-  'compiler-parser': 'grove',
-  'arcanum-of-warrior': 'arcade',
 };
 
 /** The world a new project gets until it is given one of its own. */
@@ -151,6 +147,7 @@ export function environmentFor(project, index = 0) {
 export function romanNumeral(value) {
   let n = Math.floor(Number(value));
   if (!Number.isFinite(n) || n <= 0 || n >= 4000) return '';
+  /** @type {Array<[number, string]>} */
   const steps = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
   let out = '';
   for (const [size, mark] of steps) {

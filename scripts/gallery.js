@@ -485,7 +485,7 @@ export function createGallery({ envMap, quality, pixelRatio }, { projects, categ
 
     const portrait = width / height < 0.9;
     const arrive = 1 - Math.pow(1 - Math.min(1, t / 3.4), 3); // 0 → 1 over the first seconds
-    const dist = ((portrait ? 31 : 25) + scrollP * 2) * (1 + 0.55 * (1 - arrive));
+    const dist = ((portrait ? 31 : 27.5) + scrollP * 2) * (1 + 0.55 * (1 - arrive));
     const a = orbit + pointer.sx * 0.12 - 0.9 * (1 - arrive);
     camera.position.set(Math.sin(a) * dist, 8.2 + pointer.sy * 0.8 + scrollP * 3.5 + 7 * (1 - arrive), Math.cos(a) * dist);
     target.set(0, 1.1 - scrollP * 0.8, 0);
@@ -552,7 +552,7 @@ export function createGallery({ envMap, quality, pixelRatio }, { projects, categ
       const wide = w / h > 1.15;
       camera.aspect = w / h;
       camera.fov = wide ? 33 : 44;
-      camera.setViewOffset(w, h, wide ? -w * 0.19 : 0, wide ? h * 0.05 : h * (w / h < 0.8 ? 0.27 : 0.17), w, h);
+      camera.setViewOffset(w, h, wide ? -w * 0.21 : 0, wide ? h * 0.05 : h * (w / h < 0.8 ? 0.27 : 0.17), w, h);
       camera.updateProjectionMatrix();
     },
     pointerMove(x, y, inside) {

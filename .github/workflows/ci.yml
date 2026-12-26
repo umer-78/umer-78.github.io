@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -18,6 +18,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+          cache: npm
 
-      - name: Test the project data and filters
-        run: npm test
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check the logic modules
+        run: npm run typecheck
+
+      - name: Unit tests, with coverage limits on the logic modules
+        run: npm run test:coverage
+
+      - name: Page tests in headless Chrome (accessibility, layout, search, project view)
+        run: npm run test:browser

@@ -64,26 +64,56 @@ world of its own. The 3D code only draws what those two modules say.
 ```bash
 git clone https://github.com/umer-78/umer-78.github.io.git
 cd umer-78.github.io
-npm test              # 32 tests, no dependencies to install
-npm run serve         # http://localhost:8080
+npm run serve         # http://localhost:8080, nothing to install
 ```
 
-`npm test` uses Node's built-in test runner; there is no `node_modules`.
+The page itself needs no build and no packages. The checks below need Node 22 and
+`npm ci` once (ESLint, TypeScript, Puppeteer and axe-core, all development only).
+
+```bash
+npm test              # 155 unit tests with Node's built-in runner
+npm run check         # lint, type check, unit tests with coverage limits, page tests in Chrome
+```
+
+CI runs `npm run check` on every push and pull request.
 
 ## What the tests check
 
+**The data and logic** (`test/*.test.js`, 100% of lines in the logic modules, at least
+90% of branches, enforced):
+
 - every project has a title, summary, language, at least two highlights and two topics
 - project names are unique, and every category used is one the page offers
+- only public repositories are listed, and each one links to its code
 - every demo link is `https`, on `umer-78.github.io`, and points at that project's own path
-- every preview image a project names exists
+- every preview image and walkthrough video a project names exists
 - search: an empty query selects everything, nonsense selects nothing, several words are **and**
 - category and language counts add up and keep their order
 - every category has a gem colour readable as small text (4.5:1) on the page background
 - every project is placed in a world by hand, the map names no project that is gone,
   no two projects share a world and a seed, and no kind of world holds more than five
-- featured projects exist; seeds are stable; GitHub facts are parsed safely
-- both pages carry a Content-Security-Policy that names the import map by its hash, and no
+- featured projects exist and have a demo; seeds are stable
+- GitHub facts are parsed safely, cached for an hour, and an old answer is used when GitHub is down
+- the page carries a Content-Security-Policy that names the import map by its hash, and no
   page or script uses an inline event handler (the policy would refuse to run it)
+- the static text crawlers see matches the data, and the page has one header and headed sections
+
+**The page in a real browser** (`test/browser/page.test.js`, headless Chrome at 1440 and 390
+wide, offline):
+
+- no script errors and zero axe-core violations (WCAG 2.2 A and AA plus best practice), on the
+  page and in an open project view
+- nothing wider than the screen, no text under 12px, every link and button at least 44px tall
+- the project count, the search box and a project's own view (opened from a link, closed with
+  Escape) work as described
+
+## Limits
+
+- The 3D needs WebGL and three.js from a CDN. Without either, the page is the same index on a
+  still background; the gallery and worlds are then simply not there.
+- Stars and last-update dates come from GitHub's public API, which allows 60 requests an hour
+  per visitor. When it says no, the cards show without that line rather than with a guess.
+- Only the logic modules are type-checked; the DOM and 3D code is covered by the browser test.
 
 ## Adding a project
 
@@ -99,8 +129,7 @@ Add an entry to the `projects` array in `scripts/data.js`:
   highlights: ['Two or more', 'specific points'],
   topics: ['go', 'sqlite'],
   demo: 'https://umer-78.github.io/repo-name/',   // optional
-  preview: 'assets/previews/repo-name.webp',      // optional, a still of the demo
-  private: true                                   // optional: no code link or CI badge
+  preview: 'assets/previews/repo-name.webp'       // optional, a still of the demo
 }
 ```
 
@@ -125,7 +154,9 @@ scripts/world.js         the 3D canvas: renderer, bloom, switching scenes, quali
 scripts/gallery.js       the home page's gallery
 scripts/scenes.js        the sixteen kinds of project environment
 scripts/glsl.js          shader snippets the scenes share
-test/                    filters, environments, palette and GitHub tests
+test/                    data, filters, environments, palette, GitHub and page-structure tests
+test/browser/            the page in headless Chrome: accessibility, layout, search, project view
+tools/sitemap.mjs        rebuilds sitemap.xml from the project list
 ```
 
 ## Licence

@@ -34,7 +34,7 @@ test('no duplicate project stands in for another', () => {
 });
 
 test('the hero says who this is, what they do and where, before any script runs', () => {
-  const hero = html.slice(html.indexOf('<header class="hero"'), html.indexOf('</header>', html.indexOf('<header class="hero"')));
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<main'));
   assert.match(hero, /full-stack engineer/i, 'the role');
   assert.match(hero, /Lahore/, 'the city');
   assert.match(hero, /Open to software roles/, 'that he is available');
@@ -60,4 +60,17 @@ test('every walkthrough video and its poster exist, and only projects with a dem
     assert.ok(p.videoPoster && existsSync(new URL(`../${p.videoPoster}`, import.meta.url)), `${p.name} poster exists`);
   }
   assert.match(html, /<dialog class="tour" id="tour"/);
+});
+
+test('only public repositories are listed, and every one links to its code', () => {
+  for (const p of site.projects) {
+    assert.ok(!('private' in p), `${p.name}: private projects stay off the site`);
+    assert.match(p.repo || `https://github.com/${site.owner}/${p.name}`, /^https:\/\/github\.com\/umer-78\//, `${p.name}: code link`);
+  }
+});
+
+test('every page section has a heading, and the hero is not a second banner', () => {
+  assert.equal((html.match(/<header\b/g) || []).length, 1, 'one site header');
+  assert.match(html, /<h2 class="kicker" id="atelier-title">/, 'the About section is headed');
+  assert.doesNotMatch(html, /<div(?![^>]*\srole=)[^>]*\saria-label=/, 'a div with a label needs a role');
 });
