@@ -281,28 +281,6 @@ const site = {
       "preview": "assets/previews/customer-churn-prediction.webp"
     },
     {
-      "name": "customer-segmentation-clustering",
-      "private": true,
-      "title": "Customer Segmentation",
-      "category": "Machine learning & AI",
-      "language": "Python",
-      "summary": "Unsupervised customer segmentation with Ward hierarchical clustering: standardised behavioural features, a dendrogram cut into segments, and three cluster-quality scores — all recomputed live in the browser as you change the number of segments.",
-      "highlights": [
-        "Ward clustering and the silhouette, Davies-Bouldin and Calinski-Harabasz scores run in the browser, matching scikit-learn / SciPy exactly",
-        "A slider re-cuts the dendrogram into 2–8 segments and the scores update live, so the trade-off in choosing k is visible",
-        "Each segment's average customer is shown, turning the clustering into something a business can act on"
-      ],
-      "topics": [
-        "python",
-        "scikit-learn",
-        "clustering",
-        "unsupervised",
-        "segmentation"
-      ],
-      "demo": "https://umer-78.github.io/customer-segmentation-clustering/",
-      "preview": "assets/previews/customer-segmentation-clustering.webp"
-    },
-    {
       "name": "neural-network-from-scratch",
       "title": "Neural Network From Scratch",
       "category": "Machine learning & AI",
@@ -1114,70 +1092,6 @@ const site = {
       "video": "assets/videos/leadflow.mp4",
       "videoPoster": "assets/videos/leadflow.jpg",
       "preview": "assets/previews/leadflow.webp"
-    },
-    {
-      "name": "lexical-analyzer-flex",
-      "private": true,
-      "title": "Lexical Analyzer",
-      "category": "Applications & services",
-      "language": "C",
-      "summary": "Phase one of a compiler: a Flex scanner for a small language with Urdu keywords, writing every token and every lexical error, each with its line, to separate files.",
-      "highlights": [
-        "Keywords are Urdu words (agar, warna, jabtak, wapis) and identifiers must be written M…I, so a stray name is reported rather than silently accepted",
-        "Hex (0x) and octal (0o) literals, strings and character literals, with malformed numbers such as 0xGZ and 0o89 and unterminated strings reported as errors of their own",
-        "On the sample program it emits 146 tokens and catches all 5 planted errors",
-        "CI installs Flex, builds the scanner and runs it on the sample on every push; the live demo is a rule-for-rule port, checked against the Flex build on 1,500 random programs"
-      ],
-      "topics": [
-        "flex",
-        "c",
-        "lexer",
-        "compiler-construction"
-      ],
-      "demo": "https://umer-78.github.io/lexical-analyzer-flex/",
-      "preview": "assets/previews/lexical-analyzer-flex.webp"
-    },
-    {
-      "name": "compiler-parser",
-      "private": true,
-      "title": "Compiler Parser",
-      "category": "Applications & services",
-      "language": "C++",
-      "summary": "A two-stage compiler front end for a small C-like language: a Flex scanner turns source into tokens, and a hand-written LL(1) predictive parser in C++ turns them into a parse tree.",
-      "highlights": [
-        "Left recursion is removed from the expression grammar (Rvalue, Mag, Term), so one token of lookahead picks every production",
-        "Each production is logged as it is applied, and the parse tree is written to parsetree.txt",
-        "A syntax error names what was expected and on which line, then panic-mode recovery skips to a synchronising token so one mistake does not end the parse",
-        "Built on its own linked list instead of STL containers; CI runs both stages on the sample program on every push", "The live demo parses as you type and draws the parse tree in 3D; it matches the C++ parser production for production on 700 random and mutated programs"
-      ],
-      "topics": [
-        "cpp",
-        "flex",
-        "parser",
-        "ll1",
-        "compiler-construction"
-      ],
-      "demo": "https://umer-78.github.io/compiler-parser/",
-      "preview": "assets/previews/compiler-parser.webp"
-    },
-    {
-      "name": "arcanum-of-warrior",
-      "private": true,
-      "title": "Arcanum of Warrior",
-      "category": "Games & interactive",
-      "language": "C#",
-      "summary": "A fantasy action game built in Unity: a main menu and level select lead into five levels of melee and gunfire combat, with a flying companion that fights at your side.",
-      "highlights": [
-        "The companion keeps a set distance, hovers, spots enemies in range and attacks on a cooldown, and has health of its own",
-        "Main menu, level selection, five levels, a pause screen that freezes game time, and upgrade and about panels",
-        "Built with Unity 2019.4; large assets are kept in Git LFS"
-      ],
-      "topics": [
-        "unity",
-        "csharp",
-        "game-development",
-        "3d"
-      ]
     },
     {
       "name": "adforge-studio",

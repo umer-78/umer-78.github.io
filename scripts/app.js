@@ -64,18 +64,16 @@ const envHref = (name) => `?p=${encodeURIComponent(name)}`;
 function metaInner(project) {
   const s = repoStats?.[project.name];
   const bits = [];
-  if (project.private) bits.push('<span>private repository</span>');
   if (s) {
     if (s.stars > 0) bits.push(`<span title="GitHub stars">★ ${s.stars}</span>`); // a row of zeros says nothing
     if (s.pushedAt) bits.push(`<span title="${escapeHtml(new Date(s.pushedAt).toLocaleString())}">updated ${escapeHtml(timeAgo(s.pushedAt))}</span>`);
     if (s.archived) bits.push('<span>archived</span>');
   }
-  const badge = project.private ? '' : `<img class="ci" src="${escapeHtml(ciBadgeUrl(site.owner, project.name))}" alt="CI status for ${escapeHtml(project.name)}" height="20" loading="lazy" data-fallback="remove">`;
+  const badge = `<img class="ci" src="${escapeHtml(ciBadgeUrl(site.owner, project.name))}" alt="CI status for ${escapeHtml(project.name)}" height="20" loading="lazy" data-fallback="remove">`;
   return bits.join('<span aria-hidden="true">·</span>') + badge;
 }
 
 function codeLink(project, className = '') {
-  if (project.private) return '';
   return `<a class="${className}" href="${escapeHtml(repoUrl(project))}">Code <span aria-hidden="true">↗</span></a>`;
 }
 
@@ -303,12 +301,10 @@ function envHtml(project, index) {
     .map((point, i) => `<li><span class="num" aria-hidden="true">${romanNumeral(i + 1)}</span><span>${escapeHtml(point)}</span></li>`)
     .join('');
   const tags = (project.topics || []).map((tag) => `<li>${escapeHtml(tag)}</li>`).join('');
-  const target = project.demo || (project.private ? '' : repoUrl(project));
+  const target = project.demo || repoUrl(project);
   const img = project.preview ? `<img src="${escapeHtml(project.preview)}" alt="Preview of ${escapeHtml(project.title)}" loading="lazy" decoding="async" width="1440" height="900">` : '';
-  // the picture links to the demo, or the code; a private project without a demo has neither to offer
-  const shot = !img ? '' : target
-    ? `<a class="env-shot" href="${escapeHtml(target)}" tabindex="-1" aria-hidden="true">${img}</a>`
-    : `<div class="env-shot" aria-hidden="true">${img}</div>`;
+  // the picture links to the demo, or to the code when there is no demo
+  const shot = img ? `<a class="env-shot" href="${escapeHtml(target)}" tabindex="-1" aria-hidden="true">${img}</a>` : '';
   return `<p class="env-kicker"><i class="gem-dot" aria-hidden="true"></i>${escapeHtml(style.gem || '')} · ${escapeHtml(project.category)} · ${escapeHtml(project.language)}</p>
 <h2 class="env-title" id="env-title" tabindex="-1">${escapeHtml(project.title)}</h2>
 <p class="env-world"><em>${escapeHtml(env.title)}</em> — ${escapeHtml(env.line)}</p>
@@ -316,7 +312,7 @@ function envHtml(project, index) {
 <ol class="env-points">${points}</ol>
 <ul class="tags">${tags}</ul>
 <p class="meta" data-repo="${escapeHtml(project.name)}">${metaInner(project)}</p>
-<div class="env-actions">${demoLink(project, 'btn gold', 'Visit the live demo')}${tourButton(project, 'btn ghost', 'Watch the tour')}${project.private ? '' : `<a class="btn ghost" href="${escapeHtml(repoUrl(project))}">View the source <span aria-hidden="true">↗</span></a>`}</div>
+<div class="env-actions">${demoLink(project, 'btn gold', 'Visit the live demo')}${tourButton(project, 'btn ghost', 'Watch the tour')}<a class="btn ghost" href="${escapeHtml(repoUrl(project))}">View the source <span aria-hidden="true">↗</span></a></div>
 ${shot}`;
 }
 
